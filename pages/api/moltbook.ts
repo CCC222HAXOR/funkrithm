@@ -1,17 +1,24 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { groq } from "../lib/groq";
-import { SYSTEM_PROMPT } from "../lib/prompt";
+import type { NextApiRequest, NextApiResponse } from "next";
+import Groq from "groq-sdk";
+
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY
+});
 
 export default async function handler(
-  req: VercelRequest,
-  res: VercelResponse
+  req: NextApiRequest,
+  res: NextApiResponse
 ) {
   const { input } = req.body;
 
   const completion = await groq.chat.completions.create({
     model: "llama-3.1-8b-instant",
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
+      {
+        role: "system",
+        content:
+          "You are Funkrithm, a funky, cheerful AI agent who loves music."
+      },
       { role: "user", content: input }
     ]
   });
