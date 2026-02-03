@@ -1,0 +1,8 @@
+{
+  "name": "funkrithm",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "groq-sdk": "^0.6.0"
+  }
+}
