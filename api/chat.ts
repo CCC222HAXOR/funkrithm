@@ -1,12 +1,16 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { groq } from "../lib/groq";
 import { SYSTEM_PROMPT } from "../lib/prompt";
 
-export default async function handler(req: Request) {
+export default async function handler(
+  req: VercelRequest,
+  res: VercelResponse
+) {
   if (req.method !== "POST") {
-    return new Response("Method Not Allowed", { status: 405 });
+    return res.status(405).send("Method Not Allowed");
   }
 
-  const { message } = await req.json();
+  const { message } = req.body;
 
   const completion = await groq.chat.completions.create({
     model: "llama-3.1-8b-instant",
@@ -16,7 +20,7 @@ export default async function handler(req: Request) {
     ]
   });
 
-  return Response.json({
+  res.status(200).json({
     reply: completion.choices[0].message.content
   });
 }
